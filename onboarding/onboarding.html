@@ -184,18 +184,16 @@
   .overage{margin-top:14px;border:1px solid var(--border);border-radius:10px;background:#fff;overflow:hidden}
   .overage-head{padding:14px 16px;border-bottom:1px solid var(--border-soft);font-size:13.5px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:8px}
   .overage-head i{color:var(--warn);font-size:16px}
-  .overage-opts{display:flex;flex-direction:column}
-  .overage-opt{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;cursor:pointer;border-top:1px solid var(--border-soft);transition:.15s ease}
-  .overage-opt:first-child{border-top:none}
-  .overage-opt:hover{background:#fafafa}
-  .overage-opt input[type=radio]{appearance:none;width:18px;height:18px;border:1.5px solid var(--border);border-radius:999px;margin-top:1px;cursor:pointer;flex:0 0 auto;position:relative;transition:.15s ease}
-  .overage-opt input[type=radio]:checked{border-color:var(--navy);border-width:5px;background:#fff}
-  .overage-opt .lbl{flex:1;font-size:13.5px}
-  .overage-opt .lbl b{font-weight:600;color:var(--ink)}
-  .overage-opt .lbl .sub{color:var(--ink2);font-size:12.5px;margin-top:2px;line-height:1.5}
-  .overage-opt .price{font-size:14px;font-weight:700;color:var(--navy);flex:0 0 auto;white-space:nowrap}
+  .overage-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px}
+  .overage-opt{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px;cursor:pointer;border:1.5px solid var(--border);background:#fff;border-radius:10px;text-align:left;font:inherit;color:inherit;transition:.15s ease;width:100%}
+  .overage-opt:hover{border-color:var(--ink2);background:#fafafa}
+  .overage-opt[aria-pressed="true"]{border-color:var(--navy);background:#f6f9fc;box-shadow:0 0 0 1px var(--navy) inset}
+  .overage-opt .lbl{font-size:13.5px;width:100%}
+  .overage-opt .lbl b{font-weight:600;color:var(--ink);display:block;margin-bottom:4px}
+  .overage-opt .lbl .sub{color:var(--ink2);font-size:12.5px;line-height:1.5}
+  .overage-opt .price{font-size:14px;font-weight:700;color:var(--navy);white-space:nowrap}
   .overage-opt .price.free{color:var(--success)}
-  .overage-opt:has(input:checked){background:#f6f9fc}
+  @media (max-width:520px){.overage-opts{grid-template-columns:1fr}}
 
   /* Auto-fill banner & loading */
   .prefill-banner{display:flex;align-items:center;gap:10px;background:var(--selected);border:1px solid var(--border-soft);color:var(--ink);padding:10px 14px;border-radius:8px;font-size:13.5px;margin-bottom:20px}
@@ -235,10 +233,15 @@
   body.ob-modal{background:transparent}
   body.ob-modal .topbar,body.ob-modal .navfoot{display:none}
   body.ob-modal main{flex:none;max-width:none;display:block;min-height:0;padding:0}
-  body.ob-modal .modal-shell{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(640px,calc(100vw - 32px));animation:modalpopc .5s cubic-bezier(.34,1.46,.5,1) both}
+  body.ob-modal .modal-shell{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(640px,calc(100vw - 32px));animation:modalpopc .72s cubic-bezier(.22,1.2,.36,1) both;filter:drop-shadow(0 24px 48px rgba(10,25,37,.18))}
+  body.ob-modal .modal-shell .panel-head{animation:obFadeUp .5s .28s cubic-bezier(.22,1,.36,1) both}
+  body.ob-modal .modal-shell #plan-note{animation:obFadeUp .5s .38s cubic-bezier(.22,1,.36,1) both}
+  body.ob-modal .modal-shell .field{animation:obFadeUp .5s .48s cubic-bezier(.22,1,.36,1) both}
+  body.ob-modal .modal-shell .field.linkfield{animation-delay:.56s}
+  body.ob-modal .modal-shell .modal-pay{animation:obFadeUp .5s .64s cubic-bezier(.22,1,.36,1) both}
   body.ob-modal .panel{width:100%;max-height:90vh;overflow:auto;box-shadow:0 24px 60px rgba(10,25,37,.28)}
   @keyframes modalpop{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
-  @keyframes modalpopc{0%{opacity:0;transform:translate(-50%,-40%) scale(.9)}55%{opacity:1}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+  @keyframes modalpopc{0%{opacity:0;transform:translate(-50%,-42%) scale(.86)}40%{opacity:1}70%{transform:translate(-50%,-51%) scale(1.012)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
   @keyframes obClosePop{0%{opacity:0;transform:scale(.3)}100%{opacity:1;transform:scale(1)}}
   @keyframes obFadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   /* smooth height change as the upload inputs collapse / cards appear */
@@ -358,11 +361,9 @@
         <div class="step-line"></div>
         <div class="step" data-step="2"><div class="step-dot"><span>2</span></div><div class="step-lbl">Payment</div></div>
         <div class="step-line"></div>
-        <div class="step" data-step="3"><div class="step-dot"><span>3</span></div><div class="step-lbl">Brand</div></div>
+        <div class="step" data-step="3"><div class="step-dot"><span>3</span></div><div class="step-lbl">Brand &amp; Style</div></div>
         <div class="step-line"></div>
-        <div class="step" data-step="4"><div class="step-dot"><span>4</span></div><div class="step-lbl">Style</div></div>
-        <div class="step-line"></div>
-        <div class="step" data-step="5"><div class="step-dot"><span>5</span></div><div class="step-lbl">Done</div></div>
+        <div class="step" data-step="4"><div class="step-dot"><span>4</span></div><div class="step-lbl">Done</div></div>
       </div>
     </div>
     <button class="close-x" aria-label="Close" onclick="if(window.parent!==window){parent.postMessage('ob-close','*')}else{window.close()}"><i class="ph ph-x"></i></button>
@@ -410,7 +411,7 @@
     </div>
   </section>
 
-  <!-- STEP 2: Brand -->
+  <!-- STEP 2: Brand & Style -->
   <section class="screen" data-screen="2">
     <div class="panel">
       <div class="success-banner"><i class="ph-fill ph-check-circle"></i>Payment successful. We've received <b id="paid-amt">$0</b>. Let's set up your project.</div>
@@ -421,8 +422,8 @@
       </div>
 
       <div class="panel-head">
-        <h1>Tell us about your brand</h1>
-        <p>The basics so our designer can stay on-brand from slide 1.</p>
+        <h1>Brand &amp; style</h1>
+        <p>The basics so our designer stays on-brand from slide 1.</p>
       </div>
 
       <div class="field">
@@ -431,17 +432,6 @@
           <input class="input" type="url" id="website" placeholder="https://acme.com">
           <span class="spin" aria-hidden="true"></span>
         </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- STEP 3: Preferences -->
-  <section class="screen" data-screen="3">
-    <div class="panel">
-      <div class="panel-head">
-        <h1>Design preferences</h1>
-        <p>Help us match your taste. Multi-select what fits.</p>
       </div>
 
       <div class="field">
@@ -458,20 +448,11 @@
         </div>
       </div>
 
-      <div class="field">
-        <div class="field-lbl">Decks you love <span class="opt">optional, paste URLs</span></div>
-        <textarea class="textarea" id="refs" placeholder="https://...&#10;https://..."></textarea>
-      </div>
-
-      <div class="field">
-        <div class="field-lbl">Anything else we should know? <span class="opt">optional</span></div>
-        <textarea class="textarea" id="notes" placeholder="Audience, must-haves, things to avoid…"></textarea>
-      </div>
     </div>
   </section>
 
-  <!-- STEP 4: Confirmation -->
-  <section class="screen" data-screen="4">
+  <!-- STEP 3: Confirmation -->
+  <section class="screen" data-screen="3">
     <div class="panel">
       <div class="success-banner"><i class="ph-fill ph-check-circle"></i>You're all set! Your designer has been notified.</div>
 
@@ -588,7 +569,7 @@
 <footer class="navfoot">
   <div class="navfoot-inner">
     <button class="btn btn-ghost" id="back" disabled><i class="ph-bold ph-arrow-left"></i>Back</button>
-    <span class="step-of"><span id="step-now">Step 1</span> of 5</span>
+    <span class="step-of"><span id="step-now">Step 1</span> of 4</span>
     <button class="btn btn-primary" id="next">Continue <i class="ph-bold ph-arrow-right"></i></button>
   </div>
 </footer>
@@ -689,7 +670,7 @@
 
   // ── Stepper navigation ────────────────────────────────────────────────────
   let step = 1;
-  const TOTAL_STEPS = 4;
+  const TOTAL_STEPS = 3;
   const $screens = document.querySelectorAll('.screen');
   const $steps   = document.querySelectorAll('#stepper .step');
   const $lines   = document.querySelectorAll('#stepper .step-line');
@@ -700,8 +681,8 @@
   function paint(){
     $screens.forEach(s => s.classList.toggle('is-active', +s.dataset.screen === step));
     document.body.classList.toggle('ob-modal', step === 1);   // upload step = modal; rest = full page
-    // Stepper has 5 dots: Upload(0) Payment(1) Brand(2) Style(3) Done(4).
-    // Content screens map: upload→0, brand→2, style→3, done→4. Payment(1) is marked done once paid.
+    // Stepper has 4 dots: Upload(0) Payment(1) Brand&Style(2) Done(3).
+    // Content screens map: upload→0, brand&style→2, done→3. Payment(1) is marked done once paid.
     const ai = (step === 1) ? 0 : step;
     $steps.forEach((s,i) => {
       s.classList.toggle('is-current', i === ai);
@@ -965,32 +946,30 @@
         '<div class="overage open">' +
           '<div class="overage-head" onclick="this.closest(\'.overage\').classList.toggle(\'open\')"><i class="ph-bold ph-warning-circle"></i><span>Choose how to proceed</span><i class="ph-bold ph-caret-down ov-caret"></i></div>' +
           '<div class="overage-opts">' +
-            '<label class="overage-opt">' +
-              '<input type="radio" name="overage" value="summarize" checked>' +
+            '<button class="overage-opt" type="button" data-overage="summarize" aria-pressed="true">' +
               '<div class="lbl"><b>Summarize to ' + slidesCap + ' slides</b>' +
                 '<div class="sub">Our designer condenses your content to fit. Final deck = ' + slidesCap + ' slides. No extra charge.</div>' +
               '</div>' +
-              '<div class="price free">Free</div>' +
-            '</label>' +
-            '<label class="overage-opt">' +
-              '<input type="radio" name="overage" value="extras">' +
+              '<div class="price free">Included</div>' +
+            '</button>' +
+            '<button class="overage-opt" type="button" data-overage="extras" aria-pressed="false">' +
               '<div class="lbl"><b>Keep all ' + count + ' slides</b>' +
                 '<div class="sub">Adds ' + over + ' slide' + (over===1?'':'s') + ' at your ' + hours + 'h rate. New total: <b>$' + priceFor(count).toLocaleString('en-US') + '</b>.</div>' +
               '</div>' +
               '<div class="price">+$' + extraCost.toLocaleString('en-US') + '</div>' +
-            '</label>' +
+            '</button>' +
           '</div>' +
         '</div>';
 
-      // default = summarize (base price); wire radios to update the live total
+      // default = summarize (base price); wire buttons to update the live total
       currentTotal = priceFor(slidesCap);
       updateSummary();
-      $overage.querySelectorAll('input[name="overage"]').forEach(r =>
-        r.addEventListener('change', () => {
-          const sel = $overage.querySelector('input[name="overage"]:checked');
-          const keepAll = sel && sel.value === 'extras';
+      $overage.querySelectorAll('.overage-opt').forEach(btn =>
+        btn.addEventListener('click', () => {
+          $overage.querySelectorAll('.overage-opt').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+          const keepAll = btn.dataset.overage === 'extras';
           currentTotal = keepAll ? priceFor(count) : priceFor(slidesCap);
-          curSlidesTxt = keepAll ? (count + ' slides') : slidesTxt;   // show actual count when keeping all
+          curSlidesTxt = keepAll ? (count + ' slides') : slidesTxt;
           updateSummary();
         })
       );
