@@ -260,8 +260,8 @@
   .tl-panel.active .tl-step:nth-child(2) .tl-ic{animation-delay:.30s}
   .tl-panel.active .tl-step:nth-child(3) .tl-ic{animation-delay:.45s}
   .tl-panel.active .tl-step:nth-child(4) .tl-ic{animation-delay:.60s}
-  .tl-panel.active .tl-step:last-child .tl-ic{animation:tlPop .5s cubic-bezier(.34,1.56,.64,1) .75s both, tlGlow 2.4s ease-in-out 1.4s infinite}
-  @keyframes tlGlow{0%,100%{box-shadow:0 0 0 0 rgba(37,99,235,.45)}50%{box-shadow:0 0 0 8px rgba(37,99,235,0)}}
+  .tl-panel.active .tl-step:last-child .tl-ic{animation:tlPop .5s cubic-bezier(.34,1.56,.64,1) .75s both, tlGlow 2s ease-out 1.4s infinite}
+  @keyframes tlGlow{0%{box-shadow:0 0 0 0 rgba(37,99,235,.5)}100%{box-shadow:0 0 0 14px rgba(37,99,235,0)}}
   @media (prefers-reduced-motion:reduce){.tl-panel.active .tl-steps::before,.tl-panel.active .tl-ic{animation:none}}
   .tl-step{flex:1 1 0;text-align:center;padding:0 10px;position:relative}
   .tl-node{position:relative;z-index:1;height:48px;margin-bottom:16px;display:flex;justify-content:center}
