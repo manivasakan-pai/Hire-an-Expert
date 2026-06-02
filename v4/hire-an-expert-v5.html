@@ -478,7 +478,7 @@
           <div class="card-head">
             <h3 class="card-name">Standard</h3>
             <div class="card-price">
-              <div class="price-amt"><span class="price-usd">$</span><span id="price-standard">599</span></div>
+              <div class="price-amt"><span class="price-usd">$</span><span id="price-standard">799</span></div>
               <div class="price-sub" id="note-standard">72 hours</div>
             </div>
           </div>
@@ -503,7 +503,7 @@
           <div class="card-head">
             <h3 class="card-name">Overnight</h3>
             <div class="card-price">
-              <div class="price-amt"><span class="price-usd">$</span><span id="price-expedited">899</span></div>
+              <div class="price-amt"><span class="price-usd">$</span><span id="price-expedited">1,199</span></div>
               <div class="price-sub" id="note-expedited">24 hours</div>
             </div>
           </div>
@@ -772,8 +772,8 @@
       <h2 class="cta-band-title">Pay now and we start today.</h2>
       <p class="cta-band-sub" id="cta-ready-sub">For up to 10 slides. Pick your turnaround below.</p>
       <div class="cta-pay-row">
-        <button class="cta-band-btn cta-band-btn-ghost" onclick="pay(72)">Pay <span class="pay-amt" id="cta-pay-std">$599</span> <span class="pay-dot">&bull;</span> <small>72h</small></button>
-        <button class="cta-band-btn" onclick="pay(24)">Pay <span class="pay-amt" id="cta-pay-exp">$899</span> <span class="pay-dot">&bull;</span> <small>24h</small></button>
+        <button class="cta-band-btn cta-band-btn-ghost" onclick="pay(72)">Pay <span class="pay-amt" id="cta-pay-std">$799</span> <span class="pay-dot">&bull;</span> <small>72h</small></button>
+        <button class="cta-band-btn" onclick="pay(24)">Pay <span class="pay-amt" id="cta-pay-exp">$1,199</span> <span class="pay-dot">&bull;</span> <small>24h</small></button>
       </div>
     </div>
   </div>
@@ -817,14 +817,13 @@
   // Tier flat pricing (only 3 buckets shown to user):
   //   1–20  → $799   2140 → $1,399   41–60 → $1,999
   // Expedited (24h) = charmUp(Standard × 1.5) → $1,199 / $2,099 / $2,999
-  function standardPrice(slides) {
-    let p = 599;
-    if (slides > 10) p += (Math.min(slides, 20) - 10) * 20;
-    if (slides > 20) p += (slides - 20) * 30;
-    return p;
+  function tierIndex(slides) {
+    if (slides <= 20) return 0;
+    if (slides <= 40) return 1;
+    return 2;
   }
-  function charmUp(n) { return Math.ceil((n - 99) / 100) * 100 + 99; }  // → nearest $X99 ≥ n
-  function expeditedPrice(slides) { return charmUp(standardPrice(slides) * 1.5); }
+  function standardPrice(slides)  { return [799, 1199, 1599][tierIndex(slides)]; }
+  function expeditedPrice(slides) { return [1199, 1799, 2399][tierIndex(slides)]; }
 
   let selectedSlides = null;
 
