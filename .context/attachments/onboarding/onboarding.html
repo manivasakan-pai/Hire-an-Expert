@@ -331,7 +331,7 @@
   .pay-foot a:hover{color:var(--ink2)}
 
   /* Overage: expandable, auto-open when the deck is large */
-  .overage-head{cursor:pointer}
+  .overage-head{cursor:default}
   .ov-caret{margin-left:auto;color:var(--ink3)!important;transition:transform .25s ease;font-size:14px!important}
   .overage.open .ov-caret{transform:rotate(180deg)}
   .overage-opts{max-height:0;overflow:hidden;transition:max-height .32s ease}
@@ -950,7 +950,7 @@
 
       $overage.innerHTML =
         '<div class="overage open">' +
-          '<div class="overage-head" onclick="this.closest(\'.overage\').classList.toggle(\'open\')"><i class="ph-bold ph-warning-circle"></i><span>Choose how to proceed</span><i class="ph-bold ph-caret-down ov-caret"></i></div>' +
+          '<div class="overage-head"><i class="ph-bold ph-warning-circle"></i><span>Choose how to proceed</span></div>' +
           '<div class="overage-opts">' +
             '<button class="overage-opt" type="button" data-overage="summarize" aria-pressed="true">' +
               '<div class="lbl"><b>Summarize to ' + slidesCap + ' slides</b>' +
