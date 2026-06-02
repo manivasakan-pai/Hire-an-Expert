@@ -235,10 +235,10 @@
   body.ob-modal{background:transparent}
   body.ob-modal .topbar,body.ob-modal .navfoot{display:none}
   body.ob-modal main{flex:none;max-width:none;display:block;min-height:0;padding:0}
-  body.ob-modal .modal-shell{position:fixed;top:50%;left:50%;transform-origin:center center;transform:translate(-50%,-50%);width:min(640px,calc(100vw - 32px));animation:modalpopc .5s cubic-bezier(.16,1,.3,1) both;filter:drop-shadow(0 24px 48px rgba(10,25,37,.18))}
+  body.ob-modal .modal-shell{position:fixed;top:50%;left:50%;transform-origin:center center;transform:translate(-50%,-50%);width:min(640px,calc(100vw - 32px));animation:modalpopc .85s cubic-bezier(.2,.8,.2,1) both;filter:drop-shadow(0 24px 48px rgba(10,25,37,.18))}
   body.ob-modal .panel{width:100%;max-height:90vh;overflow:auto;box-shadow:0 24px 60px rgba(10,25,37,.28)}
   @keyframes modalpop{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
-  @keyframes modalpopc{0%{opacity:0;transform:translate(-50%,-50%) scale(.96)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+  @keyframes modalpopc{0%{opacity:0;transform:translate(-50%,calc(-50% + 40px)) scale(.98);filter:blur(8px)}50%{opacity:1;filter:blur(0)}100%{opacity:1;transform:translate(-50%,-50%) scale(1);filter:blur(0)}}
   @keyframes obClosePop{0%{opacity:0;transform:scale(.3)}100%{opacity:1;transform:scale(1)}}
   @keyframes obFadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   /* smooth height change as the upload inputs collapse / cards appear */
