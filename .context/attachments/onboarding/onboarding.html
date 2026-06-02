@@ -192,6 +192,7 @@
   .overage-opt .lbl > b{font-weight:600;color:var(--ink);padding-right:72px}
   .overage-opt .lbl .sub{color:var(--ink2);font-size:12.5px;line-height:1.5}
   .overage-opt .lbl .sub b{font-weight:600;color:var(--ink);white-space:nowrap}
+  .overage-opt .lbl .sub .nowrap{white-space:nowrap}
   .overage-opt .price{position:absolute;top:14px;right:14px;font-size:14px;font-weight:700;color:var(--navy);white-space:nowrap}
   .overage-opt .price.free{color:var(--navy)}
   @media (max-width:520px){.overage-opts{grid-template-columns:1fr}}
@@ -476,11 +477,11 @@
           <span class="pill"><span class="pdot"></span>In progress</span>
         </div>
         <div class="team-avatars" aria-hidden="true">
-          <span class="av" style="background-image:url('https://i.pravatar.cc/96?img=12')"></span>
-          <span class="av" style="background-image:url('https://i.pravatar.cc/96?img=32')"></span>
-          <span class="av" style="background-image:url('https://i.pravatar.cc/96?img=45')"></span>
-          <span class="av" style="background-image:url('https://i.pravatar.cc/96?img=5')"></span>
-          <span class="av" style="background-image:url('https://i.pravatar.cc/96?img=20')"></span>
+          <span class="av" style="background-image:url('team-1.jpg')"></span>
+          <span class="av" style="background-image:url('team-2.jpg')"></span>
+          <span class="av" style="background-image:url('team-3.jpg')"></span>
+          <span class="av" style="background-image:url('team-4.jpg')"></span>
+          <span class="av" style="background-image:url('team-5.jpg')"></span>
         </div>
         <p class="team-line"><b>Your designer will start on your deck within 1 hour.</b> First draft lands in your inbox.</p>
         <div class="team-stats">
@@ -569,7 +570,7 @@
 
 <footer class="navfoot">
   <div class="navfoot-inner">
-    <button class="btn btn-ghost" id="back" disabled><i class="ph-bold ph-arrow-left"></i>Back</button>
+    <button class="btn btn-ghost" id="back" disabled style="display:none"><i class="ph-bold ph-arrow-left"></i>Back</button>
     <span class="step-of"><span id="step-now">Step 1</span> of 4</span>
     <button class="btn btn-primary" id="next">Continue <i class="ph-bold ph-arrow-right"></i></button>
   </div>
@@ -955,7 +956,7 @@
             '</button>' +
             '<button class="overage-opt" type="button" data-overage="extras" aria-pressed="false">' +
               '<div class="lbl"><b>Keep all ' + count + ' slides</b>' +
-                '<div class="sub">Adds ' + over + ' slide' + (over===1?'':'s') + ' at your ' + hours + 'h rate. New total: <b>$' + priceFor(count).toLocaleString('en-US') + '</b>.</div>' +
+                '<div class="sub">Adds ' + over + ' slide' + (over===1?'':'s') + ' at your ' + hours + 'h rate. <span class="nowrap">New total: <b>$' + priceFor(count).toLocaleString('en-US') + '</b>.</span></div>' +
               '</div>' +
               '<div class="price">+$' + extraCost.toLocaleString('en-US') + '</div>' +
             '</button>' +
