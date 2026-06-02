@@ -299,8 +299,12 @@
   .pay-foot .dot{color:var(--border)}
 
   /* Upload progress bar (deck) */
-  .upbar{height:5px;border-radius:999px;background:#eef2f6;margin-top:9px;overflow:hidden}
-  .upbar-fill{display:block;height:100%;width:0;border-radius:999px;background:var(--navy);transition:width 1.15s cubic-bezier(.4,0,.2,1)}
+  .upbar{position:relative;height:6px;border-radius:999px;background:#eef2f6;margin-top:9px;overflow:hidden}
+  .upbar-fill{position:relative;display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#1f3a5f 0%,var(--navy) 50%,#1f3a5f 100%);background-size:200% 100%;transition:width 1.15s cubic-bezier(.4,0,.2,1);box-shadow:0 0 8px rgba(10,25,37,.18);animation:upbarShimmer 1.6s linear infinite}
+  .upbar-fill::after{content:"";position:absolute;top:0;left:0;height:100%;width:60%;background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.45) 50%,transparent 100%);animation:upbarSweep 1.4s cubic-bezier(.4,0,.2,1) infinite}
+  @keyframes upbarShimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+  @keyframes upbarSweep{0%{transform:translateX(-100%)}100%{transform:translateX(220%)}}
+  .file-card.done .upbar-fill,.file-card.done .upbar-fill::after{animation:none}
   .file-card.done .ficon{background:#f0fdf4;color:var(--success)}
 
   /* ── Stripe checkout — exact look ─────────────────────────────── */
