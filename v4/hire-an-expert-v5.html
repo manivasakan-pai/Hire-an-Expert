@@ -66,7 +66,7 @@
   .step-wrap{position:sticky;top:0;z-index:40;width:100vw;margin-left:calc(50% - 50vw);margin-top:clamp(6px,1vw,12px);margin-bottom:clamp(8px,1.5vw,14px);padding:16px clamp(20px,4vw,56px);background:transparent;transition:background .55s cubic-bezier(.4,0,.2,1),box-shadow .55s cubic-bezier(.4,0,.2,1);animation:stepRise .5s cubic-bezier(.22,1,.36,1) .15s both}
   .step-wrap.stuck{background:#d6e4ff;box-shadow:0 1px 0 rgba(10,25,37,.12),0 8px 18px rgba(10,25,37,.06)}
   .step-wrap.selected{position:sticky;top:0} /* stay pinned after a pick so the selected count shows while scrolling */
-  @media (max-width:760px){.step-wrap,.step-wrap.selected{position:static}}
+  @media (max-width:760px){.step-wrap,.step-wrap.selected{position:static!important;background:transparent!important;box-shadow:none!important}.step-wrap.stuck{background:transparent!important;box-shadow:none!important}.sticky-sel{display:none!important}}
   @keyframes stepRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
   @media (prefers-reduced-motion:reduce){.step-wrap{animation:none}}
   .step-label{font-size:18px;font-weight:700;color:var(--ink);text-align:center;letter-spacing:-.01em;margin-bottom:16px;will-change:transform,opacity}
